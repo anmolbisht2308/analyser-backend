@@ -16,6 +16,8 @@ const envVarsSchema = z.object({
     SMTP_USERNAME: z.string().optional(),
     SMTP_PASSWORD: z.string().optional(),
     EMAIL_FROM: z.string().email().optional(),
+    OPENROUTER_API_KEY: z.string().min(1),
+    OPENROUTER_MODEL: z.string().default('google/gemini-2.0-flash-exp:free'),
 });
 
 const envVars = envVarsSchema.parse(process.env);
@@ -41,5 +43,9 @@ export default {
             },
         },
         from: envVars.EMAIL_FROM,
+    },
+    openRouter: {
+        apiKey: envVars.OPENROUTER_API_KEY,
+        model: envVars.OPENROUTER_MODEL,
     },
 };

@@ -111,3 +111,36 @@ Change the current user's password.
   }
   ```
 - **Success Response**: `204 No Content`
+
+## Stock Analysis Routes
+
+Base URL: `/v1/stocks`
+
+### 1. Analyze Stocks
+Analyze a list of stocks and identify the best investment opportunity using AI.
+- **URL**: `/analyze`
+- **Method**: `POST`
+- **Headers**:
+  - `Authorization`: `Bearer <access_token>`
+- **Body**:
+  ```json
+  {
+    "symbols": ["AAPL", "GOOGL", "TSLA"] // Required, array of stock symbols (min 2)
+  }
+  ```
+- **Success Response**: `200 OK`
+  ```json
+  {
+    "winner": "AAPL",
+    "analysis": [
+      {
+        "symbol": "AAPL",
+        "metrics": { ... },
+        "pros": [...],
+        "cons": [...]
+      }
+    ],
+    "reasoning": "...",
+    "riskAnalysis": "..."
+  }
+  ```
