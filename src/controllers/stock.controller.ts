@@ -5,8 +5,15 @@ import stockService from '../services/stock.service';
 
 const analyze = catchAsync(async (req: Request, res: Response) => {
     const { symbols } = req.body;
-    const result = await stockService.analyzeStocks(symbols);
-    res.status(httpStatus.OK).send(result);
+    const stream = await stockService.analyzeStocks(symbols);
+
+    res.setHeader('Content-Type', 'application/json');
+    stream.pipe(res);
+
+    stream.on('error', (error: any) => {
+        console.error('Stream error:', error);
+        res.end();
+    });
 });
 
 export default {

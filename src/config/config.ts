@@ -16,8 +16,9 @@ const envVarsSchema = z.object({
     SMTP_USERNAME: z.string().optional(),
     SMTP_PASSWORD: z.string().optional(),
     EMAIL_FROM: z.string().email().optional(),
-    OPENROUTER_API_KEY: z.string().min(1),
-    OPENROUTER_MODEL: z.string().default('google/gemini-2.0-flash-exp:free'),
+    OPENROUTER_API_KEY: z.string().optional(),
+    OLLAMA_HOST: z.string().default('http://127.0.0.1:11434'),
+    OLLAMA_MODEL: z.string().default('llama3.1:8b'),
 });
 
 const envVars = envVarsSchema.parse(process.env);
@@ -44,8 +45,11 @@ export default {
         },
         from: envVars.EMAIL_FROM,
     },
+    ollama: {
+        host: envVars.OLLAMA_HOST,
+        model: envVars.OLLAMA_MODEL,
+    },
     openRouter: {
         apiKey: envVars.OPENROUTER_API_KEY,
-        model: envVars.OPENROUTER_MODEL,
     },
 };
